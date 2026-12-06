@@ -10,14 +10,18 @@ const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
 };
 
 const startingProducts = [
-  { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15 },
-  { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8 },
-  { id: 'power-bank', name: 'Power bank', priceCents: 3500, stock: 20 },
-
+  { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15, image: 'images/Wireless-earbuds.jpg' },
+  { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8, image: 'images/Smartwatch.jpg' },
+  { id: 'power-bank', name: 'Power Bank', priceCents: 3500, stock: 20, image: 'images/Power-Bank.jpg' },
 ];
+
 let products = startingProducts.map((product) => ({ ...product }));
 let checkoutQueue = Promise.resolve();
 

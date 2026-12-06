@@ -1,7 +1,28 @@
-const previewProducts = [
-  { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23dbeafe"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">🎧</text></svg>', description: 'Crisp sound, all-day battery.' },
-  { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23e0e7ff"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">⌚</text></svg>', description: 'Track your day on your wrist.' },
-  { id: 'power-bank', name: 'Power bank', priceCents: 3500, stock: 20, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23dcfce7"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">🔋</text></svg>', description: 'Charge anywhere, anytime.' },
+   const previewProducts = [
+  {
+    id: 'wireless-earbuds',
+    name: 'Wireless earbuds',
+    priceCents: 8900,
+    stock: 15,
+    image: 'images/Wireless-earbuds.jpg',
+    description: 'Crisp sound, all-day battery.'
+  },
+  {
+    id: 'smartwatch',
+    name: 'Smartwatch',
+    priceCents: 24900,
+    stock: 8,
+    image: 'images/Smartwatch.jpg',
+    description: 'Track your day on your wrist.'
+  },
+  {
+    id: 'power-bank',
+    name: 'Power Bank',
+    priceCents: 3500,
+    stock: 20,
+    image: 'images/Power-Bank.jpg',
+    description: 'Charge anywhere, anytime.'
+  },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
