@@ -6,7 +6,10 @@ working-storage section.
 01 command-argument pic x(20).
 01 input-line pic x(21).
 01 item-index pic 9.
+01 subtotal-cents pic 9(15) comp-3.
+01 discount-cents pic 9(15) comp-3.
 01 total-cents pic 9(15) comp-3.
+01 discount-threshold pic 9(8) value 20000.
 01 order-items.
    05 order-item occurs 3 times.
       10 quantity-sign pic x.
@@ -38,7 +41,8 @@ main.
         move input-line(16:6) to item-stock(item-index)
     end-perform
 
-    move 0 to total-cents
+    move 0 to subtotal-cents
+    move 0 to discount-cents
     perform varying item-index from 1 by 1 until item-index > 3
         if quantity-sign(item-index) = "-"
             display "ERROR|Quantities cannot be negative."
@@ -50,10 +54,22 @@ main.
         end-if
         compute remaining-stock(item-index) =
             item-stock(item-index) - item-quantity(item-index)
-        compute total-cents = total-cents +
+        compute subtotal-cents = subtotal-cents +
             item-quantity(item-index) * item-price(item-index)
     end-perform
 
+    if subtotal-cents = 0
+        display "ERROR|Your basket is empty."
+        stop run
+    end-if
+
+    if subtotal-cents > discount-threshold
+        compute discount-cents rounded = subtotal-cents * 10 / 100
+    end-if
+
+    compute total-cents = subtotal-cents - discount-cents
+
     display "OK|" remaining-stock(1) "|" remaining-stock(2) "|"
-        remaining-stock(3) "|" total-cents
+        remaining-stock(3) "|" total-cents "|" subtotal-cents "|"
+        discount-cents
     stop run.

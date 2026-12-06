@@ -13,9 +13,10 @@ const contentTypes = {
 };
 
 const startingProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8 },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12 },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20 },
+  { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15 },
+  { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8 },
+  { id: 'power-bank', name: 'Power bank', priceCents: 3500, stock: 20 },
+
 ];
 let products = startingProducts.map((product) => ({ ...product }));
 let checkoutQueue = Promise.resolve();
@@ -124,7 +125,7 @@ async function performCheckout(body) {
     return { status: 409, body: { error: output.slice('ERROR|'.length) } };
   }
 
-  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})$/.exec(output);
+  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})\|(\d{15})\|(\d{15})$/.exec(output);
   if (!result) {
     return {
       status: 502,
@@ -134,6 +135,8 @@ async function performCheckout(body) {
 
   const newStocks = result.slice(1, 4).map(Number);
   const totalCents = Number(result[4]);
+  const subtotalCents = Number(result[5]);
+  const discountCents = Number(result[6]);
   if (orderItems.some((item, index) => newStocks[index] !== item.stock - item.quantity)) {
     return { status: 502, body: { error: 'COBOL returned inconsistent stock values.' } };
   }
@@ -151,7 +154,7 @@ async function performCheckout(body) {
 
   return {
     status: 200,
-    body: { items: receiptItems, products, totalCents },
+    body: { items: receiptItems, products, totalCents, subtotalCents, discountCents },
   };
 }
 

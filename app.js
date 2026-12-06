@@ -1,7 +1,7 @@
 const previewProducts = [
-  { id: 'espresso-machine', name: 'Espresso machine', priceCents: 18500, stock: 8, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=300&q=80', description: 'A little ritual, made at home.' },
-  { id: 'ceramic-mug', name: 'Ceramic mug', priceCents: 1250, stock: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80', description: 'Hand-finished stoneware.' },
-  { id: 'coffee-beans', name: 'Coffee beans', priceCents: 1600, stock: 20, image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=300&q=80', description: 'A bright, balanced house roast.' },
+  { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23dbeafe"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">🎧</text></svg>', description: 'Crisp sound, all-day battery.' },
+  { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23e0e7ff"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">⌚</text></svg>', description: 'Track your day on your wrist.' },
+  { id: 'power-bank', name: 'Power bank', priceCents: 3500, stock: 20, image: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="%23dcfce7"/><text x="50%" y="55%" font-size="120" text-anchor="middle" dominant-baseline="middle">🔋</text></svg>', description: 'Charge anywhere, anytime.' },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
@@ -216,6 +216,19 @@ placeOrderButton.addEventListener('click', async () => {
       return row;
     }));
     document.querySelector('#receipt-total').textContent = formatMoney(result.totalCents);
+    const receiptBox = document.querySelector('#receipt-items');
+    const extraRows = [['Subtotal', result.subtotalCents]];
+    if (result.discountCents > 0) extraRows.push(['10% discount (COBOL)', -result.discountCents]);
+    extraRows.forEach(([text, cents]) => {
+      const row = document.createElement('div');
+      row.className = 'receipt-row';
+      const label = document.createElement('span');
+      label.textContent = text;
+      const amount = document.createElement('span');
+      amount.textContent = formatMoney(cents);
+      row.append(label, amount);
+      receiptBox.append(row);
+    });
     receipt.hidden = false;
   } catch (error) {
     checkoutMessage.textContent = `Order not placed. ${error.message} Stock has not been changed.`;
