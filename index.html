@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f3eb">
-    <title>Corner Shop</title>
+    <meta name="theme-color" content="#05070a">
+    <title>Gadget Hub</title>
     <link rel="stylesheet" href="/styles.css">
     <script src="/app.js" defer></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Corner Shop home"><span class="mark">C</span>corner shop</a>
+      <a class="wordmark" href="/" aria-label="Gadget Hub home"><span class="mark">G</span>gadget hub</a>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">The daily<br>cupboard.</h1>
+        <h1 id="page-title">Smart gadgets<br>for everyday.</h1>
       </section>
 
       <div id="connection-status" class="connection-status" role="status" aria-live="polite" hidden></div>
@@ -31,7 +31,7 @@
           <div class="section-heading">
             <div>
               <h2 id="catalog-title">On the shelf</h2>
-              <span>THREE EVERYDAY FAVORITES</span>
+              <span>TOP GADGETS</span>
             </div>
             <button id="reset-stock" class="reset-button" type="button" disabled>Reset stock</button>
           </div>
@@ -95,7 +95,7 @@
              MOVE ESPRESSO-STOCK TO DISPLAY-ESPRESSO-STOCK
              MOVE MUG-STOCK TO DISPLAY-MUG-STOCK
              MOVE BEANS-STOCK TO DISPLAY-BEANS-STOCK
-             DISPLAY "CORNER SHOP"
+             DISPLAY "GADGET HUB"
              DISPLAY "1. ESPRESSO MACHINE - 18500 CENTS - STOCK "
                DISPLAY-ESPRESSO-STOCK
              DISPLAY "2. CERAMIC MUG - 1250 CENTS - STOCK "
@@ -171,7 +171,7 @@
                MOVE "Y" TO SHOP-ACTIVE
              END-IF
            END-PERFORM
-           DISPLAY "Thanks for visiting Corner Shop."
+           DISPLAY "Thanks for visiting Gadget Hub."
            STOP RUN.</code></pre>
         </div>
         <div class="expected-output">
@@ -185,7 +185,7 @@ QUANTITY:  2
 ORDER TOTAL (CENTS):   37000
 STOCK LEFT:  6
 Shop again? (Y/N, N exits): Y
-CORNER SHOP
+GADGET HUB
 1. ESPRESSO MACHINE - 18500 CENTS - STOCK  6</pre>
         </div>
         <h3 class="lesson-subheading">Read it in six pieces</h3>
@@ -233,6 +233,6 @@ COMPUTE total-cents = total-cents +
       </section>
     </main>
 
-    <footer><span>CORNER SHOP</span><span>UI → API → COBOL</span></footer>
+    <footer><span>GADGET HUB</span><span>UI → API → COBOL</span></footer>
   </body>
 </html>

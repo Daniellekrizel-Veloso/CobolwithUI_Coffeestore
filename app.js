@@ -218,7 +218,7 @@ placeOrderButton.addEventListener('click', async () => {
     document.querySelector('#receipt-total').textContent = formatMoney(result.totalCents);
     const receiptBox = document.querySelector('#receipt-items');
     const extraRows = [['Subtotal', result.subtotalCents]];
-    if (result.discountCents > 0) extraRows.push(['10% discount (COBOL)', -result.discountCents]);
+    if (result.discountCents > 0) extraRows.push(['10% Discount', -result.discountCents]);
     extraRows.forEach(([text, cents]) => {
       const row = document.createElement('div');
       row.className = 'receipt-row';
