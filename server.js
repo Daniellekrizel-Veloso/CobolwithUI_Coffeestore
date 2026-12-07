@@ -20,6 +20,7 @@ const startingProducts = [
   { id: 'wireless-earbuds', name: 'Wireless earbuds', priceCents: 8900, stock: 15, image: 'images/Wireless-earbuds.jpg' },
   { id: 'smartwatch', name: 'Smartwatch', priceCents: 24900, stock: 8, image: 'images/Smartwatch.jpg' },
   { id: 'power-bank', name: 'Power Bank', priceCents: 3500, stock: 20, image: 'images/Power-Bank.jpg' },
+  { id: 'bluetooth-speaker', name: 'Bluetooth speaker', priceCents: 5900, stock: 12, image: 'images/Bluetooth-speaker.jpg' },
 ];
 
 let products = startingProducts.map((product) => ({ ...product }));
@@ -129,7 +130,7 @@ async function performCheckout(body) {
     return { status: 409, body: { error: output.slice('ERROR|'.length) } };
   }
 
-  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})\|(\d{15})\|(\d{15})$/.exec(output);
+  const result = /^OK\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{6})\|(\d{15})\|(\d{15})\|(\d{15})$/.exec(output);
   if (!result) {
     return {
       status: 502,
@@ -137,10 +138,10 @@ async function performCheckout(body) {
     };
   }
 
-  const newStocks = result.slice(1, 4).map(Number);
-  const totalCents = Number(result[4]);
-  const subtotalCents = Number(result[5]);
-  const discountCents = Number(result[6]);
+  const newStocks = result.slice(1, 5).map(Number);
+  const totalCents = Number(result[5]);
+  const subtotalCents = Number(result[6]);
+  const discountCents = Number(result[7]);
   if (orderItems.some((item, index) => newStocks[index] !== item.stock - item.quantity)) {
     return { status: 502, body: { error: 'COBOL returned inconsistent stock values.' } };
   }

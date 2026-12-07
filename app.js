@@ -23,6 +23,14 @@
     image: 'images/Power-Bank.jpg',
     description: 'Charge anywhere, anytime.'
   },
+  {
+    id: 'bluetooth-speaker',
+    name: 'Bluetooth speaker',
+    priceCents: 5900,
+    stock: 12,
+    image: 'images/Bluetooth-speaker.jpg',
+    description: 'Big sound, pocket size.'
+  },
 ];
 
 let products = previewProducts.map((product) => ({ ...product }));
