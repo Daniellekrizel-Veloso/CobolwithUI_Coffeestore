@@ -11,7 +11,7 @@ Flow: Browser UI -> Node.js API -> compiled GnuCOBOL program -> result back to t
 | Wireless earbuds | $89.00 | 15 |
 | Smartwatch | $249.00 | 8 |
 | Power bank | $35.00 | 20 |
-
+| Bluetooth speaker | $59.00 | 12 |
 ## How it works
 
 1. UI (index.html, styles.css, app.js): shows the products, prices and stock. The customer adds items to a basket. When "Place order" is clicked, the basket is sent to the API.
